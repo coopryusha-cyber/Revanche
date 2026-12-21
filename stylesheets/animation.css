@@ -1,0 +1,94 @@
+.domino--left  { animation: domino-left 2.4s infinite; }
+.domino--right { animation: domino-right 2.4s infinite; }
+
+/* левый: 3 → 1 → 2 */
+@keyframes domino-left {
+    0%, 33.32% {
+        box-shadow:
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.76) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.50) calc(var(--cell) * 0.50) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.24) 0 var(--r) var(--white);
+    }
+    33.33%, 66.65% {
+        box-shadow:
+            calc(var(--cell) * 0.50) calc(var(--cell) * 0.50) 0 var(--r) var(--white);
+    }
+    66.66%, 100% {
+        box-shadow:
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.76) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.24) 0 var(--r) var(--white);
+    }
+}
+
+/* правый: 6 → 5 → 4 */
+@keyframes domino-right {
+    0%, 33.32% {
+        box-shadow:
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.50) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.74) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.50) calc(var(--cell) * 0.74) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.74) 0 var(--r) var(--white);
+    }
+    33.33%, 66.65% {
+        box-shadow:
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.50) calc(var(--cell) * 0.50) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.74) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.74) 0 var(--r) var(--white);
+    }
+    66.66%, 100% {
+        box-shadow:
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.22) calc(var(--cell) * 0.74) 0 var(--r) var(--white),
+            calc(var(--cell) * 0.78) calc(var(--cell) * 0.74) 0 var(--r) var(--white);
+    }
+}
+
+/* 777 по умолчанию спрятаны / сильно размыты */
+.board > .tile:nth-child(n+6):nth-child(-n+8) .tile__blur {
+    opacity: 0;
+    filter: blur(calc(var(--cell) * 0.12));
+    transform: scale(0.7);
+    transition: opacity .35s ease, filter .35s ease, transform .35s ease;
+}
+
+/* при наведении/тапе на «УРАААААА» (5-я клетка) — 777 проявляются */
+.board > .tile:nth-child(5):hover ~ .tile:nth-child(n+6):nth-child(-n+8) .tile__blur {
+    opacity: 1;
+    filter: blur(calc(var(--cell) * 0.03));
+    transform: scale(1);
+}
+
+/* сама 5-я клетка чуть реагирует */
+.board > .tile:nth-child(5) {
+    cursor: pointer;
+}
+
+.board > .tile:nth-child(5):hover {
+    filter: brightness(1.08);
+}
+/* ============================================================
+   ФУТЕР: бесконечное вращение текста по кругу
+   ============================================================ */
+.footer__ring {
+    transform-origin: 50% 50%;
+    animation: footer-spin 20s linear infinite;
+}
+
+@keyframes footer-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* По желанию: останавливается при наведении на диск */
+.footer__disc:hover .footer__ring {
+    animation-play-state: paused;
+}

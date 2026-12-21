@@ -1,0 +1,395 @@
+/* ============================================================
+   ЗАЩИТА ОТ ГОРИЗОНТАЛЬНОГО СКРОЛЛА
+   ============================================================ */
+html,
+body {
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   ПЛАНШЕТ (768–1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+    .start,
+    .board,
+    .footer {
+        max-width: 100%;
+    }
+
+    .tile__num {
+        font-size: clamp(14px, calc(var(--cell) * 0.14), 24px);
+    }
+
+    .tile__hint {
+        font-size: clamp(14px, calc(var(--cell) * 0.095), 18px);
+    }
+}
+
+/* ============================================================
+   МОБИЛКА (до 767px): 4 колонки
+   ============================================================ */
+@media (max-width: 767px) {
+    .start {
+        --cols: 4;
+    }
+
+    .board {
+        --cols: 4;
+        overflow: hidden;
+    }
+
+    /* --- номера и текст ПОВЕРХ лестниц/змеек --- */
+    .board .tile__num,
+    .board .tile__hint,
+    .board .tile__big,
+    .board .tile__blur,
+    .board .tile__label {
+        z-index: 10;
+    }
+
+    .board .tile__big,
+    .board .tile__blur {
+        position: relative;
+    }
+
+    /* --- читаемые размеры, не меньше 14px --- */
+    .tile__num {
+        font-size: clamp(14px, calc(var(--cell) * 0.16), 20px);
+        top: 3%;
+        left: 5%;
+    }
+
+    .tile__hint {
+        font-size: clamp(14px, calc(var(--cell) * 0.14), 18px);
+        line-height: 1.05;
+        left: 8%;
+        right: 6%;
+        bottom: 6%;
+    }
+
+    .tile--end .tile__label {
+        font-size: clamp(14px, calc(var(--cell) * 0.24), 24px);
+        padding: 0 2px;
+    }
+
+    .tile__big {
+        font-size: clamp(28px, calc(var(--cell) * 0.5), 60px);
+    }
+
+    .tile__blur {
+        font-size: clamp(36px, calc(var(--cell) * 0.65), 72px);
+        filter: blur(calc(var(--cell) * 0.03));
+    }
+
+    /* --- на красных клетках поля номер и подсказка чёрные --- */
+    .board .tile--red:not(.tile--end) {
+        color: var(--black);
+    }
+
+    /* --- 20 и 21: аккуратные полные кружки --- */
+    .tile--half-r,
+    .tile--half-l {
+        background:
+            radial-gradient(circle at 50% 50%,
+                var(--black) calc(var(--cell) * 0.28),
+                transparent calc(var(--cell) * 0.28 + 0.5px)),
+            var(--white);
+    }
+
+    /* --- рука в 3-й клетке не вылезает за край --- */
+    .tile__img--hand {
+        left: 15%;
+        top: 15%;
+        width: 70%;
+        height: 70%;
+        object-fit: contain;
+    }
+
+    /* ========================================================
+       РОМБ 23–24–27–28
+       ======================================================== */
+    /* 23 (DOM 26): верхний левый квадрант — чёрный справа-снизу */
+    .board > .tile:nth-child(26) {
+        background: linear-gradient(to top left, var(--black) 50%, var(--white) 50%);
+    }
+
+    /* 24 (DOM 17): верхний правый квадрант — чёрный слева-снизу */
+    .board > .tile:nth-child(17) {
+        background: linear-gradient(to top right, var(--black) 50%, var(--white) 50%);
+    }
+
+    /* 27 (DOM 23): нижний левый квадрант — чёрный справа-сверху */
+    .board > .tile:nth-child(23) {
+        background: linear-gradient(to bottom left, var(--black) 50%, var(--white) 50%);
+    }
+
+    /* 28 (DOM 24): нижний правый квадрант — чёрный слева-сверху */
+    .board > .tile:nth-child(24) {
+        background: linear-gradient(to bottom right, var(--black) 50%, var(--white) 50%);
+    }
+
+    /* цифры в белых углах у треугольников */
+    .board > .tile:nth-child(26) .tile__num {
+        top: 3%;
+        bottom: auto;
+        left: 5%;
+        right: auto;
+        color: var(--black);
+    }
+
+    .board > .tile:nth-child(17) .tile__num {
+        top: 3%;
+        bottom: auto;
+        left: auto;
+        right: 5%;
+        color: var(--black);
+    }
+
+    .board > .tile:nth-child(23) .tile__num {
+        top: auto;
+        bottom: 3%;
+        left: 5%;
+        right: auto;
+        color: var(--black);
+    }
+
+    .board > .tile:nth-child(24) .tile__num {
+        top: auto;
+        bottom: 3%;
+        left: auto;
+        right: 5%;
+        color: var(--black);
+    }
+
+    /* ========================================================
+       ОВЕРЛЕИ ПОД СЕТКУ 4×22
+       ======================================================== */
+    .board__ladder {
+        z-index: 2;
+    }
+
+    .board__ladder--long {
+        left: 58%;
+        top: 13%;
+        width: 20%;
+        opacity: 0.9;
+    }
+
+    .board__ladder--short {
+        left: 1%;
+        top: 58%;
+        width: 16%;
+        opacity: 0.85;
+    }
+
+    .board__art--snake1 {
+        left: 24%;
+        top: 54%;
+        width: 32%;
+    }
+
+    .board__art--snake2 {
+        left: 42%;
+        top: 62%;
+        width: 32%;
+    }
+
+    /* ДЖЕКПОТ: на 33-й клетке и вниз (33 → 37 → 41) */
+    .board__art--jackpot {
+        display: block;
+        left: 7%;
+        top: 37%;
+        height: 10%;
+        width: auto;
+    }
+
+    /* РЕВАНШ: на 43–44, напротив «начать сначала» (42) */
+    .board__art--revanche {
+        display: block;
+        left: 50%;
+        top: 45%;
+        width: 48%;
+        height: auto;
+    }
+
+    /* --- футер --- */
+    .footer__ring text {
+        font: 700 30px Arial, Helvetica, sans-serif;
+    }
+
+    /* ============================================================
+       ПЕРЕСТАНОВКА КЛЕТОК НА МОБИЛКЕ (4 колонки)
+       ============================================================ */
+
+    .board > .tile:nth-child(1)  { order: -44; }
+    .board > .tile:nth-child(3)  { order: -43; }
+    .board > .tile:nth-child(28) { order: -42; } /* рука -> 3 */
+    .board > .tile:nth-child(4)  { order: -41; }
+    .board > .tile:nth-child(9)  { order: -40; }
+    .board > .tile:nth-child(11) { order: -39; }
+    .board > .tile:nth-child(10) { order: -38; }
+    .board > .tile:nth-child(37) { order: -37; } /* кубик -> 8 */
+    .board > .tile:nth-child(13) { order: -36; }
+    .board > .tile:nth-child(19) { order: -35; }
+    .board > .tile:nth-child(14) { order: -34; }
+    .board > .tile:nth-child(15) { order: -33; }
+    .board > .tile:nth-child(16) { order: -32; }
+    .board > .tile:nth-child(27) { order: -31; }
+    .board > .tile:nth-child(30) { order: -30; } /* бывшая 23 -> пустая 15 */
+    .board > .tile:nth-child(18) { order: -29; }
+    .board > .tile:nth-child(20) { order: -28; }
+    .board > .tile:nth-child(35) { order: -27; }
+    .board > .tile:nth-child(21) { order: -26; }
+    .board > .tile:nth-child(22) { order: -25; }
+    .board > .tile:nth-child(29) { order: -24; }
+    .board > .tile:nth-child(43) { order: -23; }
+    .board > .tile:nth-child(26) { order: -22; } /* треугольник с 15 -> 23 */
+    .board > .tile:nth-child(17) { order: -21; } /* 24 */
+    .board > .tile:nth-child(25) { order: -20; }
+    .board > .tile:nth-child(2)  { order: -19; }
+    .board > .tile:nth-child(23) { order: -18; } /* 27 */
+    .board > .tile:nth-child(24) { order: -17; } /* 28 */
+    .board > .tile:nth-child(31) { order: -16; }
+    .board > .tile:nth-child(32) { order: -15; }
+    .board > .tile:nth-child(33) { order: -14; }
+    .board > .tile:nth-child(34) { order: -13; }
+    .board > .tile:nth-child(36) { order: -12; }
+    .board > .tile:nth-child(12) { order: -11; }
+    .board > .tile:nth-child(38) { order: -10; }
+    .board > .tile:nth-child(39) { order: -9;  }
+    .board > .tile:nth-child(40) { order: -8;  }
+    .board > .tile:nth-child(41) { order: -7;  }
+    .board > .tile:nth-child(42) { order: -6;  }
+    .board > .tile:nth-child(44) { order: -5;  }
+    .board > .tile:nth-child(45) { order: -4;  }
+    .board > .tile:nth-child(46) { order: -3;  }
+    .board > .tile:nth-child(47) { order: -2;  }
+    .board > .tile:nth-child(48) { order: -1;  }
+
+    /* УРАААААА и 777 -> 73–76 */
+    .board > .tile:nth-child(n+5):nth-child(-n+8) {
+        order: 1;
+    }
+
+    /* 77–88 остаются внизу */
+    .board > .tile:nth-child(n+77) {
+        order: 2;
+    }
+
+    /* ============================================================
+       ПЕРЕНОМЕРАЦИЯ ПОД НОВЫЙ ВИЗУАЛЬНЫЙ ПОРЯДОК
+       ============================================================ */
+
+    .board > .tile:nth-child(-n+76) .tile__num {
+        font-size: 0;
+        line-height: 0;
+    }
+
+    .board > .tile:nth-child(-n+76) .tile__num::after {
+        display: block;
+        font-size: clamp(14px, calc(var(--cell) * 0.16), 20px);
+        line-height: 1;
+    }
+
+    .board > .tile:nth-child(1)  .tile__num::after { content: "1"; }
+    .board > .tile:nth-child(3)  .tile__num::after { content: "2"; }
+    .board > .tile:nth-child(28) .tile__num::after { content: "3"; }
+    .board > .tile:nth-child(4)  .tile__num::after { content: "4"; }
+    .board > .tile:nth-child(9)  .tile__num::after { content: "5"; }
+    .board > .tile:nth-child(11) .tile__num::after { content: "6"; }
+    .board > .tile:nth-child(10) .tile__num::after { content: "7"; }
+    .board > .tile:nth-child(37) .tile__num::after { content: "8"; }
+    .board > .tile:nth-child(13) .tile__num::after { content: "9"; }
+    .board > .tile:nth-child(19) .tile__num::after { content: "10"; }
+    .board > .tile:nth-child(14) .tile__num::after { content: "11"; }
+    .board > .tile:nth-child(15) .tile__num::after { content: "12"; }
+    .board > .tile:nth-child(16) .tile__num::after { content: "13"; }
+    .board > .tile:nth-child(27) .tile__num::after { content: "14"; }
+    .board > .tile:nth-child(30) .tile__num::after { content: "15"; }
+    .board > .tile:nth-child(18) .tile__num::after { content: "16"; }
+    .board > .tile:nth-child(20) .tile__num::after { content: "17"; }
+    .board > .tile:nth-child(35) .tile__num::after { content: "18"; }
+    .board > .tile:nth-child(21) .tile__num::after { content: "19"; }
+    .board > .tile:nth-child(22) .tile__num::after { content: "20"; }
+    .board > .tile:nth-child(29) .tile__num::after { content: "21"; }
+    .board > .tile:nth-child(43) .tile__num::after { content: "22"; }
+    .board > .tile:nth-child(26) .tile__num::after { content: "23"; }
+    .board > .tile:nth-child(17) .tile__num::after { content: "24"; }
+    .board > .tile:nth-child(25) .tile__num::after { content: "25"; }
+    .board > .tile:nth-child(2)  .tile__num::after { content: "26"; }
+    .board > .tile:nth-child(23) .tile__num::after { content: "27"; }
+    .board > .tile:nth-child(24) .tile__num::after { content: "28"; }
+    .board > .tile:nth-child(31) .tile__num::after { content: "29"; }
+    .board > .tile:nth-child(32) .tile__num::after { content: "30"; }
+    .board > .tile:nth-child(33) .tile__num::after { content: "31"; }
+    .board > .tile:nth-child(34) .tile__num::after { content: "32"; }
+    .board > .tile:nth-child(36) .tile__num::after { content: "33"; }
+    .board > .tile:nth-child(12) .tile__num::after { content: "34"; }
+    .board > .tile:nth-child(38) .tile__num::after { content: "35"; }
+    .board > .tile:nth-child(39) .tile__num::after { content: "36"; }
+    .board > .tile:nth-child(40) .tile__num::after { content: "37"; }
+    .board > .tile:nth-child(41) .tile__num::after { content: "38"; }
+    .board > .tile:nth-child(42) .tile__num::after { content: "39"; }
+    .board > .tile:nth-child(44) .tile__num::after { content: "40"; }
+    .board > .tile:nth-child(45) .tile__num::after { content: "41"; }
+    .board > .tile:nth-child(46) .tile__num::after { content: "42"; }
+    .board > .tile:nth-child(47) .tile__num::after { content: "43"; }
+    .board > .tile:nth-child(48) .tile__num::after { content: "44"; }
+    .board > .tile:nth-child(49) .tile__num::after { content: "45"; }
+    .board > .tile:nth-child(50) .tile__num::after { content: "46"; }
+    .board > .tile:nth-child(51) .tile__num::after { content: "47"; }
+    .board > .tile:nth-child(52) .tile__num::after { content: "48"; }
+    .board > .tile:nth-child(53) .tile__num::after { content: "49"; }
+    .board > .tile:nth-child(54) .tile__num::after { content: "50"; }
+    .board > .tile:nth-child(55) .tile__num::after { content: "51"; }
+    .board > .tile:nth-child(56) .tile__num::after { content: "52"; }
+    .board > .tile:nth-child(57) .tile__num::after { content: "53"; }
+    .board > .tile:nth-child(58) .tile__num::after { content: "54"; }
+    .board > .tile:nth-child(59) .tile__num::after { content: "55"; }
+    .board > .tile:nth-child(60) .tile__num::after { content: "56"; }
+    .board > .tile:nth-child(61) .tile__num::after { content: "57"; }
+    .board > .tile:nth-child(62) .tile__num::after { content: "58"; }
+    .board > .tile:nth-child(63) .tile__num::after { content: "59"; }
+    .board > .tile:nth-child(64) .tile__num::after { content: "60"; }
+    .board > .tile:nth-child(65) .tile__num::after { content: "61"; }
+    .board > .tile:nth-child(66) .tile__num::after { content: "62"; }
+    .board > .tile:nth-child(67) .tile__num::after { content: "63"; }
+    .board > .tile:nth-child(68) .tile__num::after { content: "64"; }
+    .board > .tile:nth-child(69) .tile__num::after { content: "65"; }
+    .board > .tile:nth-child(70) .tile__num::after { content: "66"; }
+    .board > .tile:nth-child(71) .tile__num::after { content: "67"; }
+    .board > .tile:nth-child(72) .tile__num::after { content: "68"; }
+    .board > .tile:nth-child(73) .tile__num::after { content: "69"; }
+    .board > .tile:nth-child(74) .tile__num::after { content: "70"; }
+    .board > .tile:nth-child(75) .tile__num::after { content: "71"; }
+    .board > .tile:nth-child(76) .tile__num::after { content: "72"; }
+    .board > .tile:nth-child(5)  .tile__num::after { content: "73"; }
+    .board > .tile:nth-child(6)  .tile__num::after { content: "74"; }
+    .board > .tile:nth-child(7)  .tile__num::after { content: "75"; }
+    .board > .tile:nth-child(8)  .tile__num::after { content: "76"; }
+}
+
+/* ============================================================
+   ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (320–475px)
+   ============================================================ */
+@media (max-width: 475px) {
+    .tile__hint {
+        left: 6%;
+        right: 4%;
+        bottom: 4%;
+    }
+}
+
+/* ============================================================
+   УМЕНЬШЕНИЕ ДВИЖЕНИЯ
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

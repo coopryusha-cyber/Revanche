@@ -1,0 +1,23 @@
+<svg width="84" height="102" viewBox="0 0 84 102" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_fg_16_750)">
+<use xlink:href="#stroke0_16_750" fill="#FF3D59"/>
+<mask id="stroke1_16_750" maskUnits="userSpaceOnUse" x="10.5387" y="10.7263" width="62" height="80" fill="black">
+<rect fill="white" x="10.5387" y="10.7263" width="62" height="80"/>
+<use xlink:href="#stroke0_16_750"/>
+</mask>
+<path d="M20.981 12.4H33.6724L26.6844 53.3002L24.9888 63.1656C24.8518 64.1248 24.7833 64.9811 24.7833 65.7347C24.7833 68.9204 25.7082 71.4382 27.5579 73.2879C29.4419 75.1377 31.9939 76.0626 35.2139 76.0626C38.057 76.0626 40.472 75.4288 42.4588 74.1614C44.4455 72.894 46.0213 70.9586 47.1859 68.3552C48.3506 65.7176 49.5495 60.802 50.7827 53.6085L57.8221 12.4H70.5135L63.4741 53.6085C62.0354 62.001 60.5111 68.1668 58.9011 72.1061C56.5718 77.7924 53.4203 82.04 49.4468 84.8489C45.4732 87.6236 40.5234 89.0109 34.5973 89.0109C27.7121 89.0109 22.2827 86.9556 18.3091 82.845C14.3698 78.7002 12.4002 73.0653 12.4002 65.9403C12.4002 63.6452 12.9996 59.0208 14.1986 52.0671L20.981 12.4Z" stroke-width="2" stroke="#FF3D59" mask="url(#stroke1_16_750)"/>
+</g>
+<defs>
+<filter id="filter0_fg_16_750" x="2.47955e-05" y="-9.72748e-05" width="83.0988" height="101.411" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5.7" result="effect1_foregroundBlur_16_750"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="3655" />
+<feDisplacementMap in="effect1_foregroundBlur_16_750" scale="2.4000000953674316" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect2_texture_16_750">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+<path id="stroke0_16_750" d="M20.981 12.4H33.6724L26.6844 53.3002L24.9888 63.1656C24.8518 64.1248 24.7833 64.9811 24.7833 65.7347C24.7833 68.9204 25.7082 71.4382 27.5579 73.2879C29.4419 75.1377 31.9939 76.0626 35.2139 76.0626C38.057 76.0626 40.472 75.4288 42.4588 74.1614C44.4455 72.894 46.0213 70.9586 47.1859 68.3552C48.3506 65.7176 49.5495 60.802 50.7827 53.6085L57.8221 12.4H70.5135L63.4741 53.6085C62.0354 62.001 60.5111 68.1668 58.9011 72.1061C56.5718 77.7924 53.4203 82.04 49.4468 84.8489C45.4732 87.6236 40.5234 89.0109 34.5973 89.0109C27.7121 89.0109 22.2827 86.9556 18.3091 82.845C14.3698 78.7002 12.4002 73.0653 12.4002 65.9403C12.4002 63.6452 12.9996 59.0208 14.1986 52.0671L20.981 12.4Z"/>
+</defs>
+</svg>

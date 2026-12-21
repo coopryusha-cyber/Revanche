@@ -1,0 +1,22 @@
+<svg width="72" height="101" viewBox="0 0 72 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_fg_16_748)">
+<path d="M12.5858 87.7263L25.4828 12.4H38.2256L27.4353 75.1377H58.8812L56.7232 87.7263H12.5858Z" fill="#FF3D59"/>
+<mask id="stroke0_16_748" maskUnits="userSpaceOnUse" x="10.6808" y="10.7263" width="50" height="78" fill="black">
+<rect fill="white" x="10.6808" y="10.7263" width="50" height="78"/>
+<path d="M12.5858 87.7263L25.4828 12.4H38.2256L27.4353 75.1377H58.8812L56.7232 87.7263H12.5858Z"/>
+</mask>
+<path d="M12.5858 87.7263L25.4828 12.4H38.2256L27.4353 75.1377H58.8812L56.7232 87.7263H12.5858Z" stroke-width="2" stroke="#FF3D59" mask="url(#stroke0_16_748)"/>
+</g>
+<defs>
+<filter id="filter0_fg_16_748" x="2.47955e-05" y="-9.72748e-05" width="71.467" height="100.126" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5.7" result="effect1_foregroundBlur_16_748"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.25 0.25" numOctaves="3" seed="3655" />
+<feDisplacementMap in="effect1_foregroundBlur_16_748" scale="2.4000000953674316" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect2_texture_16_748">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
