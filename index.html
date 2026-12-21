@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,188 +11,181 @@
     <link rel="stylesheet" href="stylesheets/animation.css">
     <link rel="stylesheet" href="stylesheets/responsive.css">
 </head>
+
 <body>
-<!-- секция 1 / шапка-кроссворд -->
-<section class="start">
-    <!-- ряд 1 -->
-    <div class="tile tile--red"></div>
-    <div class="tile tile--black"><span class="tile__label">ИГРА</span></div>
-    <div class="tile tile--red"></div>
-    <div class="tile tile--black"></div>
-    <div class="tile tile--black"><span class="tile__label2">БРОДИЛКА</span></div>
-    <div class="tile tile--black"></div>
-    <div class="tile tile--red"></div>
-    <div class="tile tile--black"></div>
+    <main>
+        <header class="start">
+            <h1 class="visually-hidden">Реванш — игра-бродилка</h1>
 
-    <!-- ряд 2 -->
-    <div class="tile tile--black"></div>
-    <div class="tile tile--red tile--letter">Р</div>
-    <div class="tile tile--red tile--letter">Е</div>
-    <div class="tile tile--red"></div>
-    <div class="tile tile--black"></div>
-    <div class="tile tile--red"></div>
-        <div class="tile tile--red tile--span2">
-        <div class="domino domino--left"></div>
-        <div class="domino domino--right"></div>
-    </div>
+            <div class="tile tile--red"></div>
+            <div class="tile tile--black"><span class="tile__label">ИГРА</span></div>
+            <div class="tile tile--red"></div>
+            <div class="tile tile--black"></div>
+            <div class="tile tile--black"><span class="tile__label2">БРОДИЛКА</span></div>
+            <div class="tile tile--black"></div>
+            <div class="tile tile--red"></div>
+            <div class="tile tile--black"></div>
 
-    <!-- ряд 3 -->
-    <div class="tile tile--red"></div>
-    <div class="tile tile--red tile--arrow">→</div>
-    <div class="tile tile--black tile--letter">В</div>
-    <div class="tile tile--red tile--letter">А</div>
-    <div class="tile tile--red tile--letter">Н</div>
-    <div class="tile tile--red tile--letter">Ш</div>
-    <div class="tile tile--black"><span class="tile__label2">КРОССВОРД</span></div>
-    <div class="tile tile--black"></div>
-</section>
-<!-- секция 2 / игровое поле (88 клеток) -->
+            <div class="tile tile--black"></div>
+            <div class="tile tile--red tile--letter">Р</div>
+            <div class="tile tile--red tile--letter">Е</div>
+            <div class="tile tile--red"></div>
+            <div class="tile tile--black"></div>
+            <div class="tile tile--red"></div>
+            <div class="tile tile--red tile--span2">
+                <div class="domino domino--left"></div>
+                <div class="domino domino--right"></div>
+            </div>
 
-<section class="board">
+            <div class="tile tile--red"></div>
+            <div class="tile tile--red tile--arrow">→</div>
+            <div class="tile tile--black tile--letter">В</div>
+            <div class="tile tile--red tile--letter">А</div>
+            <div class="tile tile--red tile--letter">Н</div>
+            <div class="tile tile--red tile--letter">Ш</div>
+            <div class="tile tile--black"><span class="tile__label2">КРОССВОРД</span></div>
+            <div class="tile tile--black"></div>
+        </header>
 
-    <!-- ряд 1 (1–8) -->
-    <div class="tile tile--black"><span class="tile__num">1</span><img class="tile__img" src="images/iron.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">2</span></div>
-    <div class="tile tile--red"><span class="tile__num">3</span><span class="tile__hint">без чего нельзя выиграть&nbsp;↓</span></div>
-    <div class="tile tile--white"><span class="tile__num">4</span></div>
-    <div class="tile tile--red"><span class="tile__num">5</span><span class="tile__hint">УРАААААА&nbsp;↓</span></div>
-    <div class="tile tile--white"><span class="tile__num">6</span><span class="tile__blur">7</span></div>
-    <div class="tile tile--white"><span class="tile__num">7</span><span class="tile__blur">7</span></div>
-    <div class="tile tile--white"><span class="tile__num">8</span><span class="tile__blur">7</span></div>
+        <section class="board">
+            <div class="tile tile--black"><span class="tile__num">1</span><img class="tile__img" src="images/iron.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">2</span></div>
+            <div class="tile tile--red"><span class="tile__num">3</span><span class="tile__hint">без чего нельзя выиграть&nbsp;↓</span></div>
+            <div class="tile tile--white"><span class="tile__num">4</span></div>
+            <div class="tile tile--red"><span class="tile__num">5</span><span class="tile__hint">УРААААА&nbsp;→</span></div>
+            <div class="tile tile--white"><span class="tile__num">6</span><span class="tile__blur">7</span></div>
+            <div class="tile tile--white"><span class="tile__num">7</span><span class="tile__blur">7</span></div>
+            <div class="tile tile--white"><span class="tile__num">8</span><span class="tile__blur">7</span></div>
 
-    <!-- ряд 2 (9–16) -->
-    <div class="tile tile--black"><span class="tile__num">9</span></div>
-    <div class="tile tile--white"><span class="tile__num">10</span></div>
-    <div class="tile tile--white"><span class="tile__num">11</span><span class="tile__big">У</span></div>
-    <div class="tile tile--white"><span class="tile__num">12</span></div>
-    <div class="tile tile--white"><span class="tile__num">13</span></div>
-    <div class="tile tile--white"><span class="tile__num">14</span></div>
-    <div class="tile tile--black"><span class="tile__num">15</span><img class="tile__img tile__img--full" src="images/star-white.svg" alt=""></div>
-    <div class="tile tile--diag-tr"><span class="tile__num">16</span></div>
+            <div class="tile tile--black" tabindex="0"><span class="tile__num">9</span></div>
+            <div class="tile tile--white"><span class="tile__num">10</span></div>
+            <div class="tile tile--white"><span class="tile__num">11</span><span class="tile__big">У</span></div>
+            <div class="tile tile--white"><span class="tile__num">12</span></div>
+            <div class="tile tile--white"><span class="tile__num">13</span></div>
+            <div class="tile tile--white"><span class="tile__num">14</span></div>
+            <div class="tile tile--black"><span class="tile__num">15</span><img class="tile__img tile__img--full" src="images/star-white.svg" alt=""></div>
+            <div class="tile tile--diag-tr"><span class="tile__num">16</span></div>
 
-    <!-- ряд 3 (17–24) -->
-    <div class="tile tile--diag-br"><span class="tile__num">17</span></div>
-    <div class="tile tile--white"><span class="tile__num">18</span></div>
-    <div class="tile tile--white"><span class="tile__num">19</span><span class="tile__big">Д</span></div>
-    <div class="tile tile--white tile--half-r"><span class="tile__num">20</span></div>
-    <div class="tile tile--white tile--half-l"><span class="tile__num">21</span></div>
-    <div class="tile tile--white"><span class="tile__num">22</span></div>
-    <div class="tile tile--diag-bl"><span class="tile__num">23</span></div>
-    <div class="tile tile--diag-br"><span class="tile__num">24</span></div>
+            <div class="tile tile--diag-br"><span class="tile__num">17</span></div>
+            <div class="tile tile--white"><span class="tile__num">18</span></div>
+            <div class="tile tile--white"><span class="tile__num">19</span><span class="tile__big">Д</span></div>
+            <div class="tile tile--white tile--half-r"><span class="tile__num">20</span></div>
+            <div class="tile tile--white tile--half-l"><span class="tile__num">21</span></div>
+            <div class="tile tile--white"><span class="tile__num">22</span></div>
+            <div class="tile tile--diag-bl"><span class="tile__num">23</span></div>
+            <div class="tile tile--diag-br"><span class="tile__num">24</span></div>
 
-    <!-- ряд 4 (25–32) -->
-    <div class="tile tile--white"><span class="tile__num">25</span></div>
-    <div class="tile tile--diag-br"><span class="tile__num">26</span></div>
-    <div class="tile tile--white"><span class="tile__num">27</span><span class="tile__big">А</span></div>
-    <div class="tile tile--white"><span class="tile__num">28</span><img class="tile__img tile__img--hand" src="images/hand.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">29</span></div>
-    <div class="tile tile--white"><span class="tile__num">30</span></div>
-    <div class="tile tile--white"><span class="tile__num">31</span></div>
-    <div class="tile tile--white"><span class="tile__num">32</span><img class="tile__img" src="images/dachshund.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">25</span></div>
+            <div class="tile tile--diag-br"><span class="tile__num">26</span></div>
+            <div class="tile tile--white"><span class="tile__num">27</span><span class="tile__big">А</span></div>
+            <div class="tile tile--white"><span class="tile__num">28</span><img class="tile__img tile__img--hand" src="images/hand.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">29</span></div>
+            <div class="tile tile--white"><span class="tile__num">30</span></div>
+            <div class="tile tile--white"><span class="tile__num">31</span></div>
+            <div class="tile tile--white"><span class="tile__num">32</span><img class="tile__img" src="images/dachshund.svg" alt=""></div>
 
-    <!-- ряд 5 (33–40) -->
-    <div class="tile tile--white"><span class="tile__num">33</span><img class="tile__img" src="images/horseshoe.svg" alt=""></div>
-    <div class="tile tile--red"><span class="tile__num">34</span><span class="tile__hint">←&nbsp;на счастье!</span></div>
-    <div class="tile tile--white"><span class="tile__num">35</span><span class="tile__big">Ч</span><img class="tile__star" style="--x:72%; --y:45%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">36</span></div>
-    <div class="tile tile--white"><span class="tile__num">37</span><img class="tile__img" src="images/dice-outline.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">38</span></div>
-    <div class="tile tile--white"><span class="tile__num">39</span></div>
-    <div class="tile tile--white"><span class="tile__num">40</span></div>
+            <div class="tile tile--white"><span class="tile__num">33</span><img class="tile__img" src="images/horseshoe.svg" alt=""></div>
+            <div class="tile tile--red"><span class="tile__num">34</span><span class="tile__hint">←&nbsp;на счастье!</span></div>
+            <div class="tile tile--white"><span class="tile__num">35</span><span class="tile__big">Ч</span><img class="tile__star" style="--x:72%; --y:45%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">36</span></div>
+            <div class="tile tile--white"><span class="tile__num">37</span><img class="tile__img" src="images/dice-outline.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">38</span></div>
+            <div class="tile tile--white"><span class="tile__num">39</span></div>
+            <div class="tile tile--white"><span class="tile__num">40</span></div>
 
-    <!-- ряд 6 (41–48) -->
-    <div class="tile tile--white"><span class="tile__num">41</span></div>
-    <div class="tile tile--white"><span class="tile__num">42</span></div>
-    <div class="tile tile--white"><span class="tile__num">43</span><span class="tile__big">А</span><img class="tile__star" style="--x:50%; --y:20%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--black"><span class="tile__num">44</span><img class="tile__star" style="--x:77%; --y:25%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">45</span><img class="tile__star" style="--x:49%; --y:52%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">46</span><span class="tile__hint">начать сначала&nbsp;→</span></div>
-    <div class="tile tile--white"><span class="tile__num">47</span></div>
-    <div class="tile tile--diag-br"><span class="tile__num">48</span></div>
+            <div class="tile tile--white"><span class="tile__num">41</span></div>
+            <div class="tile tile--white"><span class="tile__num">42</span></div>
+            <div class="tile tile--white"><span class="tile__num">43</span><span class="tile__big">А</span><img class="tile__star" style="--x:50%; --y:20%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--black"><span class="tile__num">44</span><img class="tile__star" style="--x:77%; --y:25%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">45</span><img class="tile__star" style="--x:49%; --y:52%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">46</span><span class="tile__hint">начать сначала&nbsp;→</span></div>
+            <div class="tile tile--white"><span class="tile__num">47</span></div>
+            <div class="tile tile--diag-br"><span class="tile__num">48</span></div>
 
-    <!-- ряд 7 (49–56) -->
-    <div class="tile tile--white"><span class="tile__num">49</span></div>
-    <div class="tile tile--white"><span class="tile__num">50</span><img class="tile__img" src="images/hat.svg" alt=""><img class="tile__star" style="--x:74%; --y:25%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--black"><span class="tile__num">51</span></div>
-    <div class="tile tile--white"><span class="tile__num">52</span></div>
-    <div class="tile tile--black"><span class="tile__num">53</span></div>
-    <div class="tile tile--white"><span class="tile__num">54</span></div>
-    <div class="tile tile--white"><span class="tile__num">55</span></div>
-    <div class="tile tile--white"><span class="tile__num">56</span></div>
+            <div class="tile tile--white"><span class="tile__num">49</span></div>
+            <div class="tile tile--white"><span class="tile__num">50</span><img class="tile__img" src="images/hat.svg" alt=""><img class="tile__star" style="--x:74%; --y:25%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--black"><span class="tile__num">51</span></div>
+            <div class="tile tile--white"><span class="tile__num">52</span></div>
+            <div class="tile tile--black"><span class="tile__num">53</span></div>
+            <div class="tile tile--white"><span class="tile__num">54</span></div>
+            <div class="tile tile--white"><span class="tile__num">55</span></div>
+            <div class="tile tile--white"><span class="tile__num">56</span></div>
 
-    <!-- ряд 8 (57–64) -->
-    <div class="tile tile--white"><span class="tile__num">57</span></div>
-    <div class="tile tile--white"><span class="tile__num">58</span></div>
-    <div class="tile tile--white"><span class="tile__num">59</span></div>
-    <div class="tile tile--black"><span class="tile__num">60</span></div>
-    <div class="tile tile--white"><span class="tile__num">61</span></div>
-    <div class="tile tile--white"><span class="tile__num">62</span></div>
-    <div class="tile tile--white"><span class="tile__num">63</span></div>
-    <div class="tile tile--black"><span class="tile__num">64</span></div>
+            <div class="tile tile--white"><span class="tile__num">57</span></div>
+            <div class="tile tile--white"><span class="tile__num">58</span></div>
+            <div class="tile tile--white"><span class="tile__num">59</span></div>
+            <div class="tile tile--black"><span class="tile__num">60</span></div>
+            <div class="tile tile--white"><span class="tile__num">61</span></div>
+            <div class="tile tile--white"><span class="tile__num">62</span></div>
+            <div class="tile tile--white"><span class="tile__num">63</span></div>
+            <div class="tile tile--black"><span class="tile__num">64</span></div>
 
-    <!-- ряд 9 (65–72) -->
-    <div class="tile tile--white"><span class="tile__num">65</span></div>
-    <div class="tile tile--red"><span class="tile__num">66</span><span class="tile__hint">сорвать куш&nbsp;→</span></div>
-    <div class="tile tile--white"><span class="tile__num">67</span><span class="tile__blur">L</span></div>
-    <div class="tile tile--white"><span class="tile__num">68</span><span class="tile__blur">U</span></div>
-    <div class="tile tile--white"><span class="tile__num">69</span><span class="tile__blur">C</span></div>
-    <div class="tile tile--white"><span class="tile__num">70</span><span class="tile__blur">K</span></div>
-    <div class="tile tile--black"><span class="tile__num">71</span></div>
-    <div class="tile tile--black"><span class="tile__num">72</span></div>
+            <div class="tile tile--white"><span class="tile__num">65</span></div>
+            <div class="tile tile--red"><span class="tile__num">66</span><span class="tile__hint">сорвать куш&nbsp;→</span></div>
+            <div class="tile tile--white"><span class="tile__num">67</span><span class="tile__blur">L</span></div>
+            <div class="tile tile--white"><span class="tile__num">68</span><span class="tile__blur">U</span></div>
+            <div class="tile tile--white"><span class="tile__num">69</span><span class="tile__blur">C</span></div>
+            <div class="tile tile--white"><span class="tile__num">70</span><span class="tile__blur">K</span></div>
+            <div class="tile tile--black"><span class="tile__num">71</span></div>
+            <div class="tile tile--black"><span class="tile__num">72</span></div>
 
-    <!-- ряд 10 (73–80) -->
-    <div class="tile tile--white"><span class="tile__num">73</span></div>
-    <div class="tile tile--white"><span class="tile__num">74</span></div>
-    <div class="tile tile--white"><span class="tile__num">75</span></div>
-    <div class="tile tile--white"><span class="tile__num">76</span></div>
-    <div class="tile tile--white"><span class="tile__num">77</span></div>
-    <div class="tile tile--white"><span class="tile__num">78</span></div>
-    <div class="tile tile--white"><span class="tile__num">79</span></div>
-    <div class="tile tile--white"><span class="tile__num">80</span></div>
+            <div class="tile tile--white" tabindex="0"><span class="tile__num">73</span></div>
+            <div class="tile tile--white" tabindex="0"><span class="tile__num">74</span></div>
+            <div class="tile tile--white" tabindex="0"><span class="tile__num">75</span></div>
+            <div class="tile tile--white" tabindex="0"><span class="tile__num">76</span></div>
+            <div class="tile tile--white"><span class="tile__num">77</span></div>
+            <div class="tile tile--white"><span class="tile__num">78</span></div>
+            <div class="tile tile--white"><span class="tile__num">79</span></div>
+            <div class="tile tile--white"><span class="tile__num">80</span></div>
 
-    <!-- ряд 11 (81–88) -->
-    <div class="tile tile--black"><span class="tile__num">81</span><div class="domino domino--one"></div></div>
-    <div class="tile tile--black"><span class="tile__num">82</span><div class="domino domino--left"></div></div>
-    <div class="tile tile--black"><span class="tile__num">83</span><div class="domino domino--right"></div></div>
-    <div class="tile tile--white"><span class="tile__num">84</span></div>
-    <div class="tile tile--white"><span class="tile__num">85</span>
-        <img class="tile__star" style="--x:22%; --y:43%" src="images/star-red.svg" alt="">
-        <img class="tile__star" style="--x:82%; --y:83%" src="images/star-red.svg" alt="">
-    </div>
-    <div class="tile tile--diag-br"><span class="tile__num">86</span><img class="tile__star" style="--x:45%; --y:50%" src="images/star-red.svg" alt=""></div>
-    <div class="tile tile--white"><span class="tile__num">87</span>
-        <img class="tile__star" style="--x:80%; --y:23%" src="images/star-red.svg" alt="">
-        <img class="tile__star" style="--x:17%; --y:77%" src="images/star-red.svg" alt="">
-    </div>
-    <div class="tile tile--red tile--end"><span class="tile__num">88</span><span class="tile__label">КОНЕЦ</span></div>
+            <div class="tile tile--black"><span class="tile__num">81</span><div class="domino domino--one"></div></div>
+            <div class="tile tile--black"><span class="tile__num">82</span><div class="domino domino--left"></div></div>
+            <div class="tile tile--black"><span class="tile__num">83</span><div class="domino domino--right"></div></div>
+            <div class="tile tile--white"><span class="tile__num">84</span></div>
+            <div class="tile tile--white"><span class="tile__num">85</span>
+                <img class="tile__star" style="--x:22%; --y:43%" src="images/star-red.svg" alt="">
+                <img class="tile__star" style="--x:82%; --y:83%" src="images/star-red.svg" alt="">
+            </div>
+            <div class="tile tile--diag-br"><span class="tile__num">86</span><img class="tile__star" style="--x:45%; --y:50%" src="images/star-red.svg" alt=""></div>
+            <div class="tile tile--white"><span class="tile__num">87</span>
+                <img class="tile__star" style="--x:80%; --y:23%" src="images/star-red.svg" alt="">
+                <img class="tile__star" style="--x:17%; --y:77%" src="images/star-red.svg" alt="">
+            </div>
+            <div class="tile tile--red tile--end"><span class="tile__num">88</span><span class="tile__label">КОНЕЦ</span></div>
 
-    <!-- лестницы лежат поверх поля -->
-    <img class="board__ladder board__ladder--long" src="images/ladder-long.svg" alt="">
-    <img class="board__ladder board__ladder--short" src="images/ladder-short.svg" alt="">
-    <img class="board__art board__art--snake1"   src="images/snake1.svg"    alt="">
-    <img class="board__art board__art--snake2"   src="images/snake2.svg"    alt="">
-    <img class="board__art board__art--jackpot"  src="images/jackpot.svg"   alt="Джекпот">
-    <img class="board__art board__art--revanche" src="images/revanche.svg"  alt="Реванш">
-</section>
-<!-- секция 3 / футер -->
-<footer class="footer">
-    <div class="footer__ladder"></div>
+            <img class="board__art board__art--snake1" src="images/snake1.svg" alt="">
+            <img class="board__art board__art--snake2" src="images/snake2.svg" alt="">
+            <img class="board__ladder board__ladder--long" src="images/ladder-long.svg" alt="">
+            <img class="board__ladder board__ladder--short" src="images/ladder-short.svg" alt="">
+            <img class="board__art board__art--jackpot" src="images/jackpot.svg" alt="Джекпот">
+            <img class="board__art board__art--revanche" src="images/revanche.svg" alt="Реванш">
 
-    <div class="footer__disc">
-        <!-- кольцо с текстом: его и крутим в animation.css -->
-        <svg class="footer__ring" viewBox="0 0 600 600" role="img"
-             aria-label="Алёшина Варвара, БП26Д307, 2026, @shkampii">
-            <defs>
-                <path id="ring-path"
-                      d="M 48.9,344.3 A 255,255 0 1 1 551.1,255.7 A 255,255 0 1 1 48.9,344.3"/>
-            </defs>
-            <text>
-                <textPath href="#ring-path">АЛЁШИНА ВАРВАРА<tspan dx="108">БП26Д307</tspan><tspan dx="108">2026</tspan><tspan dx="108">@SHKAMPII</tspan></textPath>
-            </text>
-        </svg>
+            <div class="horse-run" aria-hidden="true">
+                <img class="horse-run__frame horse-run__frame--1" src="images/horse-1.svg" alt="">
+                <img class="horse-run__frame horse-run__frame--2" src="images/horse-2.svg" alt="">
+                <img class="horse-run__frame horse-run__frame--3" src="images/horse-3.svg" alt="">
+            </div>
+        </section>
+    </main>
 
-        <img class="footer__star" src="images/star-white.svg" alt="">
-    </div>
-</footer>
+    <footer class="footer">
+        <div class="footer__ladder"></div>
+
+        <div class="footer__disc">
+            <svg class="footer__ring" viewBox="0 0 600 600" role="img"
+                aria-label="Алёшина Варвара, БП26Д307, 2026, @shkampii">
+                <defs>
+                    <path id="ring-path"
+                        d="M 48.9,344.3 A 255,255 0 1 1 551.1,255.7 A 255,255 0 1 1 48.9,344.3" />
+                </defs>
+                <text>
+                    <textPath href="#ring-path">АЛЁШИНА ВАРВАРА<tspan dx="108">БП26Д307</tspan><tspan dx="108">2026</tspan><tspan dx="108">@SHKAMPII</tspan></textPath>
+                </text>
+            </svg>
+
+            <img class="footer__star" src="images/star-white.svg" alt="">
+        </div>
+    </footer>
 </body>
+
 </html>

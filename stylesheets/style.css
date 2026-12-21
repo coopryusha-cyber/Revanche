@@ -1,6 +1,3 @@
-/* ============================================================
-   1. ПЕРЕМЕННЫЕ И БАЗА
-   ============================================================ */
 :root {
     --red: #FF3D59;
     --black: #000;
@@ -16,7 +13,9 @@ body {
     position: relative;
 }
 
-img { max-width: 100%; }
+img {
+    max-width: 100%;
+}
 
 .visually-hidden {
     position: absolute;
@@ -27,9 +26,6 @@ img { max-width: 100%; }
     white-space: nowrap;
 }
 
-/* ============================================================
-   2. ОБЩАЯ СЕТКА
-   ============================================================ */
 .start,
 .board {
     --cols: 8;
@@ -55,26 +51,32 @@ img { max-width: 100%; }
     box-sizing: border-box;
 }
 
-.tile--red   { background: var(--red); }
-.tile--black { background: var(--black); }
-.tile--white { background: var(--white); color: var(--black); }
+.tile--red {
+    background: var(--red);
+}
 
-/* клетка на 2 колонки (БРОДИЛКА, КРОССВОРД, стрелка) */
+.tile--black {
+    background: var(--black);
+}
+
+.tile--white {
+    background: var(--white);
+    color: var(--black);
+}
+
 .tile--span2 {
     width: calc(200% / var(--cols));
     aspect-ratio: 2 / 1;
 }
 
-/* ============================================================
-   3. ШАПКА «РЕВАНШ»
-   ============================================================ */
 .tile__label {
     position: relative;
     z-index: 1;
     white-space: nowrap;
-    font-size: calc(var(--cell) * 0.28);
-    padding: 0 0 calc(var(--cell) * 0.05) calc(var(--cell) * 0.15);
+    font-size: calc(var(--cell) * 0.26);
+    padding: 0 calc(var(--cell) * 0.05) calc(var(--cell) * 0.15);
 }
+
 .tile__label2 {
     position: relative;
     z-index: 1;
@@ -97,9 +99,6 @@ img { max-width: 100%; }
     font-size: calc(var(--cell) * 0.4);
 }
 
-/* ============================================================
-   4. ДОМИНО / ТОЧКИ (шапка)
-   ============================================================ */
 .domino {
     position: absolute;
     top: 0;
@@ -110,10 +109,14 @@ img { max-width: 100%; }
     --r: calc(var(--cell) * 0.09);
 }
 
-.domino--left  { left: 0; }
-.domino--right { left: 50%; }
+.domino--left {
+    left: 0;
+}
 
-/* Левый кубик: 3 точки по диагонали */
+.domino--right {
+    left: 50%;
+}
+
 .domino--left {
     box-shadow:
         calc(var(--cell) * 0.20) calc(var(--cell) * 0.76) 0 var(--r) var(--white),
@@ -121,7 +124,6 @@ img { max-width: 100%; }
         calc(var(--cell) * 0.76) calc(var(--cell) * 0.24) 0 var(--r) var(--white);
 }
 
-/* Правый кубик: 6 точек (2 ряда по 3) */
 .domino--right {
     box-shadow:
         calc(var(--cell) * 0.22) calc(var(--cell) * 0.26) 0 var(--r) var(--white),
@@ -131,17 +133,12 @@ img { max-width: 100%; }
         calc(var(--cell) * 0.50) calc(var(--cell) * 0.74) 0 var(--r) var(--white),
         calc(var(--cell) * 0.78) calc(var(--cell) * 0.74) 0 var(--r) var(--white);
 }
-/* ============================================================
-   5. ИГРОВОЕ ПОЛЕ (88 клеток)
-   ============================================================ */
 
-/* линии между клетками  */
 .board .tile {
     outline: 1px solid var(--black);
     outline-offset: -0.5px;
 }
 
-/* номер клетки */
 .tile__num {
     position: absolute;
     top: 5%;
@@ -150,24 +147,46 @@ img { max-width: 100%; }
     line-height: 1;
 }
 
-/* ---------- диагональные клетки ---------- */
-/* название = в каком углу чёрный треугольник */
 .tile--diag-tl,
 .tile--diag-tr,
 .tile--diag-bl,
-.tile--diag-br { color: var(--black); }
+.tile--diag-br {
+    color: var(--black);
+}
 
-.tile--diag-tl { background: linear-gradient(to bottom right, var(--black) 50%, var(--white) 50%); }
-.tile--diag-tr { background: linear-gradient(to bottom left,  var(--black) 50%, var(--white) 50%); }
-.tile--diag-bl { background: linear-gradient(to top right,    var(--black) 50%, var(--white) 50%); }
-.tile--diag-br { background: linear-gradient(to top left,     var(--black) 50%, var(--white) 50%); }
+.tile--diag-tl {
+    background: linear-gradient(to bottom right, var(--black) 50%, var(--white) 50%);
+}
 
-/* номер всегда в белом треугольнике */
-.tile--diag-tl .tile__num { top: auto; bottom: 5%; left: auto; right: 6%; }
-.tile--diag-tr .tile__num { top: auto; bottom: 5%; }
-.tile--diag-bl .tile__num { left: auto; right: 6%; }
+.tile--diag-tr {
+    background: linear-gradient(to bottom left, var(--black) 50%, var(--white) 50%);
+}
 
-/* ---------- половинки чёрного круга (клетки 20 и 21) ---------- */
+.tile--diag-bl {
+    background: linear-gradient(to top right, var(--black) 50%, var(--white) 50%);
+}
+
+.tile--diag-br {
+    background: linear-gradient(to top left, var(--black) 50%, var(--white) 50%);
+}
+
+.tile--diag-tl .tile__num {
+    top: auto;
+    bottom: 5%;
+    left: auto;
+    right: 6%;
+}
+
+.tile--diag-tr .tile__num {
+    top: auto;
+    bottom: 5%;
+}
+
+.tile--diag-bl .tile__num {
+    left: auto;
+    right: 6%;
+}
+
 .tile--half-r {
     background:
         radial-gradient(circle at 100% 50%,
@@ -175,6 +194,7 @@ img { max-width: 100%; }
             transparent calc(var(--cell) * 0.5 + 0.5px)),
         var(--white);
 }
+
 .tile--half-l {
     background:
         radial-gradient(circle at 0 50%,
@@ -183,9 +203,6 @@ img { max-width: 100%; }
         var(--white);
 }
 
-/* ---------- содержимое клеток ---------- */
-
-/* большие буквы У Д А Ч А */
 .tile__big {
     align-self: center;
     margin: 0 auto;
@@ -194,7 +211,6 @@ img { max-width: 100%; }
     line-height: 1;
 }
 
-/* размытые 777 и LUCK */
 .tile__blur {
     align-self: center;
     margin: 0 auto;
@@ -206,7 +222,6 @@ img { max-width: 100%; }
     filter: blur(calc(var(--cell) * 0.03));
 }
 
-/* подсказки в красных клетках и клетке 46 */
 .tile__hint {
     position: absolute;
     left: 12%;
@@ -218,7 +233,6 @@ img { max-width: 100%; }
     color: var(--black);
 }
 
-/* картинки внутри клетки (утюг, такса, подкова, шляпа, кубик) */
 .tile__img {
     position: absolute;
     left: 6%;
@@ -227,13 +241,14 @@ img { max-width: 100%; }
     height: 82%;
     object-fit: contain;
 }
+
 .tile__img--full {
     left: 0;
     top: 0;
     width: 100%;
     height: 100%;
 }
-/* рука заходит в соседнюю клетку */
+
 .tile__img--hand {
     left: 27%;
     top: 5%;
@@ -242,7 +257,6 @@ img { max-width: 100%; }
     z-index: 2;
 }
 
-/* красные звёздочки, положение задаёт style="--x; --y" */
 .tile__star {
     position: absolute;
     left: var(--x);
@@ -251,31 +265,41 @@ img { max-width: 100%; }
     transform: translate(-50%, -50%);
 }
 
-/* клетка 88 */
-.tile--end { align-items: center; }
-.tile--end .tile__label { padding-bottom: 0; }
+.tile--end {
+    align-items: center;
+}
 
-/* ---------- кубики в нижнем ряду (81, 82, 83) ---------- */
-/* .domino--left (3 точки) и .domino--right (6 точек) берём из шапки,
-   здесь только подгоняем под одну клетку и добавляем одну точку */
-.board .domino--right { left: 0; }
+.tile--end .tile__label {
+    padding-bottom: 0;
+}
+
+.board .domino--right {
+    left: 0;
+}
+
 .domino--one {
     left: 0;
     box-shadow: calc(var(--cell) * 0.5) calc(var(--cell) * 0.5) 0 var(--r) var(--white);
 }
 
-/* ---------- лестницы поверх поля ---------- */
 .board__ladder {
     position: absolute;
     height: auto;
     pointer-events: none;
     z-index: 3;
 }
-.board__ladder--long  { left: 50.3%; top: 8%;  width: 24.8%; }
-.board__ladder--short { left: 0;     top: 45%; width: 12.75%; }
 
-/* 7. ФУТЕР
-   ============================================================ */
+.board__ladder--long {
+    left: 50.3%;
+    top: 8%;
+    width: 24.8%;
+}
+
+.board__ladder--short {
+    left: 0;
+    top: 45%;
+    width: 12.75%;
+}
 
 .footer {
     container-type: inline-size;
@@ -283,12 +307,11 @@ img { max-width: 100%; }
     width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    aspect-ratio: 4 / 1;       /* 800 × 200 как в макете */
-    overflow: hidden;          /* диск уходит за нижний край и обрезается */
+    aspect-ratio: 4 / 1;
+    overflow: hidden;
     background: var(--red);
 }
 
-/* лестница на фоне, лежит горизонтально */
 .footer__ladder {
     position: absolute;
     left: 0;
@@ -305,7 +328,6 @@ img { max-width: 100%; }
     background-position: 1.2cqw 0;
 }
 
-/* чёрный диск */
 .footer__disc {
     position: absolute;
     left: 50%;
@@ -317,19 +339,18 @@ img { max-width: 100%; }
     background: var(--black);
 }
 
-/* кольцо с надписью (SVG растянут на весь диск) */
 .footer__ring {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
+
 .footer__ring text {
     fill: var(--white);
     font: 700 26px Arial, Helvetica, sans-serif;
 }
 
-/* белая звезда в центре */
 .footer__star {
     position: absolute;
     left: 50%;
@@ -338,9 +359,6 @@ img { max-width: 100%; }
     height: auto;
     transform: translateX(-50%);
 }
-/* ============================================================
-   6. РИСУНКИ ПОВЕРХ ПОЛЯ (джекпот, реванш, змейки)
-   ============================================================ */
 
 .board__art {
     position: absolute;
@@ -349,29 +367,32 @@ img { max-width: 100%; }
     z-index: 3;
 }
 
-.board__art--snake1   { 
-    left: 63%; 
-    top: 52%; 
-    width: 24%; 
+.board__art--snake1 {
+    left: 63%;
+    top: 52%;
+    width: 24%;
 }
-.board__art--snake2   { left: 10%; top: 60%; width: 24%; }
+
+.board__art--snake2 {
+    left: 10%;
+    top: 60%;
+    width: 24%;
+}
+
 .board__art--jackpot {
     left: 79%;
     top: 28%;
     height: 20%;
     width: auto;
 }
+
 .board__art--revanche {
     left: 78%;
     top: 50%;
-    width: 20%;    
+    width: 20%;
     height: auto;
 }
 
-
-/* ============================================================
-   8. ОТЛАДОЧНАЯ ПОДЛОЖКА 
-   ============================================================ */
 body::after {
     content: "";
     position: absolute;
@@ -384,4 +405,12 @@ body::after {
     opacity: 0.0;
     pointer-events: none;
     z-index: 999;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .board,
+    .board .tile,
+    .board .tile * {
+        cursor: url("../images/cursor.svg") 16 16, default !important;
+    }
 }
