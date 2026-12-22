@@ -393,20 +393,6 @@ img {
     height: auto;
 }
 
-body::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(100%, 1440px);
-    aspect-ratio: 1440 / 2880;
-    background: url("../images/maket.svg") top center / 100% 100% no-repeat;
-    opacity: 0.0;
-    pointer-events: none;
-    z-index: 999;
-}
-
 @media (hover: hover) and (pointer: fine) {
     .board,
     .board .tile,
