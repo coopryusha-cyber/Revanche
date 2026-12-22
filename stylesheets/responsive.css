@@ -57,7 +57,7 @@ body {
     }
 
     .tile--end .tile__label {
-        font-size: clamp(24px, calc(var(--cell) * 0.24), 36px);
+        font-size: clamp(20px, calc(var(--cell) * 0.24), 36px);
         padding: 5px;
     }
 
