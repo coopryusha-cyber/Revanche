@@ -349,3 +349,11 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+@media (min-width: 1680px) {
+    .start,
+    .board,
+    .footer {
+        max-width: 1680px;
+    }
+}
