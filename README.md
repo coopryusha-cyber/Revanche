@@ -9,8 +9,8 @@ Website is made for the casino of decisions "Revanche". Think twice = do once
 Концепция: плакат как игровое поле, где сетка, типографика и декор работают как разметка маршрута, а интерактивные элементы раскрывают «удачу» и «ловушки».
 
 ## Стек
-- HTML5
-- CSS3 (без JavaScript)
+- HTML
+- CSS
 - Flexbox, `container-type: inline-size`, `cqw`, `clamp()`
 - CSS-анимации (`@keyframes`), transitions, `:hover`, `:focus`, `:active`, `:has()`
 - SVG-графика
@@ -21,7 +21,6 @@ Website is made for the casino of decisions "Revanche". Think twice = do once
 - **Desktop:** 1440 / 1280 px — сетка 8 колонок
 - **Tablet:** до 1024 px — масштабирование через `cqw` и `clamp()`
 - **Mobile:** до 767 px — перестройка на 4 колонки (4×22), перестановка клеток через `order`, перенумерация и адаптированные оверлеи
-- Дополнительно: экраны до 475 px
 - Поддержка `prefers-reduced-motion: reduce`
 
 ## Интерактив и анимации
