@@ -420,15 +420,15 @@
     }
 }
 
-@media (hover: hover) and (min-width: 768px) {
-    .board > .tile:nth-child(50) {
-        cursor: pointer;
-        transition: background-color 0.25s ease;
-    }
+.board > .tile:nth-child(50) {
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
 
-    .board > .tile:nth-child(50):hover {
-        background-color: var(--red);
-    }
+.board > .tile:nth-child(50):is(:hover, :focus-visible, :active) {
+    background-color: var(--red);
 }
 
 .board {
@@ -574,4 +574,10 @@
         80%  { opacity: 1; transform: scale(1); }
         100% { opacity: 0; transform: scale(0.9); }
     }
+}
+
+.board > .tile:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: -2px;
+    z-index: 5;
 }
